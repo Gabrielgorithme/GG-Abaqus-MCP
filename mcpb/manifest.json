@@ -69,5 +69,6 @@
     "type": "git",
     "url": "https://github.com/Gabrielgorithme/GG-Abaqus-MCP.git"
   },
-  "homepage": "https://github.com/Gabrielgorithme/GG-Abaqus-MCP"
+  "homepage": "https://github.com/Gabrielgorithme/GG-Abaqus-MCP",
+  "license": "MIT"
 }

@@ -80,3 +80,7 @@ tests/test_fake_bridge.py      end-to-end test with a fake Abaqus (both servers)
 ```
 
 After changing `server/abaqus_mcp_server.py`, run `python scripts/build_mcpb.py` then `python tests/test_fake_bridge.py`.
+
+## License
+
+MIT, free to use, modify and share. See [LICENSE](LICENSE). Abaqus and SIMULIA are trademarks of Dassault Systèmes; this project is not affiliated with them.
