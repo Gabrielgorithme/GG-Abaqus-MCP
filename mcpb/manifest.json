@@ -1,0 +1,73 @@
+{
+  "manifest_version": "0.3",
+  "name": "abaqus-bridge",
+  "display_name": "Abaqus",
+  "version": "0.1.1",
+  "description": "Drive the open Abaqus/CAE session: run kernel Python, inspect models, submit jobs, read ODBs, capture the viewport.",
+  "long_description": "Talks to the bridge plug-in running inside Abaqus/CAE on 127.0.0.1:48230. Install the plug-in (abaqus_plugin/claude_bridge) in %USERPROFILE%\\abaqus_plugins and start Abaqus/CAE first. See the repository README.",
+  "author": {
+    "name": "Gabriel Ghanem"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "CLAUDE_ABAQUS_PORT": "48230"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "abaqus_ping",
+      "description": "Bridge + kernel health check"
+    },
+    {
+      "name": "abaqus_execute",
+      "description": "Run Python in the Abaqus kernel"
+    },
+    {
+      "name": "abaqus_model_summary",
+      "description": "Summarise a model"
+    },
+    {
+      "name": "abaqus_submit_job",
+      "description": "Create and submit a job without waiting"
+    },
+    {
+      "name": "abaqus_job_status",
+      "description": "Job progress and errors"
+    },
+    {
+      "name": "abaqus_odb_summary",
+      "description": "Steps, frames and peak field values of an ODB"
+    },
+    {
+      "name": "abaqus_screenshot",
+      "description": "Current viewport as an image"
+    }
+  ],
+  "keywords": [
+    "abaqus",
+    "simulia",
+    "fea",
+    "cae"
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gabrielgorithme/GG-Abaqus-MCP.git"
+  },
+  "homepage": "https://github.com/Gabrielgorithme/GG-Abaqus-MCP"
+}

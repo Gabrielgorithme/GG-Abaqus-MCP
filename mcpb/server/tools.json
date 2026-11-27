@@ -1,0 +1,132 @@
+[
+ {
+  "name": "abaqus_ping",
+  "description": "Fast health check: bridge state, then the kernel (Abaqus version, work dir, models, jobs). Call this first; if it fails, tell the user immediately instead of retrying.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "abaqus_execute",
+  "description": "Run Python 3 code in the Abaqus/CAE kernel of the open session (same namespace as the CAE command line; mdb, session and abaqusConstants are imported). Assign to a variable named `result` to return JSON data; print() output is returned as stdout. Variables persist between calls. The GUI freezes while code runs, so never call job.waitForCompletion(): submit, then poll abaqus_job_status. Learning Edition: 1000-node limit per model. Optional `args` dict is available as ARGS.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "args": {
+     "type": "object",
+     "description": "JSON data exposed to the code as ARGS"
+    },
+    "timeout": {
+     "type": "number",
+     "description": "seconds, default 60"
+    }
+   },
+   "required": [
+    "code"
+   ]
+  }
+ },
+ {
+  "name": "abaqus_model_summary",
+  "description": "Summarise a model: parts and mesh sizes, materials (property tables), sections, instances, sets, steps, loads, BCs, interactions, output requests. Defaults to the first model.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "model": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ {
+  "name": "abaqus_submit_job",
+  "description": "Create the job if needed (from `model`, default first model) and submit it without waiting. Set write_input_only to just write the .inp.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "job": {
+     "type": "string"
+    },
+    "model": {
+     "type": "string"
+    },
+    "num_cpus": {
+     "type": "integer"
+    },
+    "write_input_only": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "job"
+   ]
+  }
+ },
+ {
+  "name": "abaqus_job_status",
+  "description": "Job progress from the work dir: mdb status, tail of .sta, errors/warnings from .msg and .dat, whether the .odb exists and whether the analysis finished.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "job": {
+     "type": "string"
+    },
+    "tail_lines": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "job"
+   ]
+  }
+ },
+ {
+  "name": "abaqus_odb_summary",
+  "description": "Open an .odb (path, or job name relative to the work dir) read-only: steps, frames, history outputs, field outputs of a frame and the peak value of each requested field (Mises for tensors, magnitude for vectors) with its location.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "odb": {
+     "type": "string"
+    },
+    "step": {
+     "type": "string"
+    },
+    "frame": {
+     "type": "integer",
+     "description": "default -1 (last)"
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "default S, U, PEEQ, RF"
+    },
+    "timeout": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "odb"
+   ]
+  }
+ },
+ {
+  "name": "abaqus_screenshot",
+  "description": "Capture the current Abaqus viewport as PNG and return it as an image.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "optional .png path"
+    }
+   }
+  }
+ }
+]

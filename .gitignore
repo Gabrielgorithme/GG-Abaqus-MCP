@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+# Abaqus files produced while testing
+*.odb
+*.lck
+*.rpy*
+*.rec
+*.jnl
+*.cae
+abaqus*.rpy
